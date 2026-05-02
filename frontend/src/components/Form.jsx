@@ -1,14 +1,34 @@
-const handleSubmit = async () => {
-  try {
-    if (!name) return;
+import { useState } from "react";
+import api from "../services/api";
 
-    await api.post("/create", {
-      companyName: name
-    });
+function Form({ refresh }) {
+  const [name, setName] = useState("");
 
-    setName("");
-    refresh();
-  } catch (err) {
-    console.log("POST Error:", err);
-  }
-};
+  const handleSubmit = async () => {
+    try {
+      if (!name) return;
+
+      await api.post("/create", {
+        companyName: name
+      });
+
+      setName("");
+      refresh();
+    } catch (err) {
+      console.log("POST Error:", err);
+    }
+  };
+
+  return (
+    <div style={{ marginBottom: "10px" }}>
+      <input
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Enter Company Name"
+      />
+      <button onClick={handleSubmit}>Save</button>
+    </div>
+  );
+}
+
+export default Form;
